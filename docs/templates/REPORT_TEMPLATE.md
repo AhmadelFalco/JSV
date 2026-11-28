@@ -7,7 +7,7 @@
 - Group number: N/A
 - Student names and IDs: Majdaldeen Alqarouti 2433120 | Ahmad Abdullah 2433053 | Ahmad Hiasat 2438424
 - Repository URL: https://github.com/AhmadelFalco/JSV
-- Final commit hash: N/A
+- Final commit hash: c28a094af4babdc79b28b63a5a27f883fecff7c2
 
 ## 1. System and Test Scope
 
@@ -55,11 +55,24 @@ Mocks do not verify real integration. A mock will always respond with the progra
 
 ## 9. Team Contribution Matrix
 
-[انسخ جدول المساهمات هنا - من ملف TEAM_CONTRIBUTION_MATRIX.md]
+# Team Contribution Matrix
+
+| Student name and ID            | Main responsibilities | Key files or report sections | Representative commit hashes | Contribution confirmed by team |
+|--------------------------------|---|---|---|---|
+| Majdaldeen Alqarouti / 2433120 | Implemented M1-US1 & M1-US4. Documentation & Fixing issues. | `BookingManagerTest.java`, `BookingManager.java`, `PaymentFailedException.java` | 0648259, bbf3eaf | Yes |
+| Ahmad Abdallah / 2433053       | Implemented M1-US2. Documentation & Fixing issues. | `BookingManagerTest.java`, `BookingManager.java` | b9908b6, 0e6699c | Yes |
+| Ahmad Hiasat / 2438424         | Implemented M1-US3. Documentation & Fixing issues. | `BookingManagerTest.java`, `BookingManager.java` | 2554e7a, 3e8c41f | Yes |
+
 
 ## Appendix A: AI Use Log
 
-[انسخ سجل الـ AI هنا - من ملف AI_USE_LOG.md]
+# AI Use Log
+
+| Date | Tool        | Purpose and prompt summary | Files or sections affected | How the output was checked | Decision |
+|---|-------------|---|---|---|----------|
+| 2026-11-28 | deepseek    | Explain TDD concepts and suggest Mockito test skeletons | `BookingManagerTest.java` | Tests were executed and verified via command line (`mvn clean test`). | Modified |
+| 2026-11-28 | antigravity | Help in structuring the project report and documentation | `REPORT_TEMPLATE.md`, `SUBMISSION_MANIFEST.txt` | Content was reviewed and adjusted to match project requirements. | modified |
+
 [//]: # (# Software Testing Semester Project Report)
 
 [//]: # ()

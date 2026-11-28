@@ -2,7 +2,7 @@ SOFTWARE TESTING PROJECT SUBMISSION MANIFEST
 
 Course: Software Testing (2010031410)
 Milestone: 1
-Group number: (اكتب رقم مجموعتك هنا)
+Group number: N/A
 
 TEAM MEMBERS
 1. Name / Student ID / GitHub username: Majdaldeen Asim Alqarouti / 2433120 / MajdaldeenSWE
@@ -11,7 +11,7 @@ TEAM MEMBERS
 
 REPOSITORY
 Repository URL: https://github.com/AhmadelFalco/JSV
-Final commit hash: [سيتم تحديثه قبل التسليم]
+Final commit hash: c28a094af4babdc79b28b63a5a27f883fecff7c2
 Java version: 23
 Maven version: 3.9.9
 Build and test command: mvn clean test
