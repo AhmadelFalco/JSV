@@ -1,10 +1,9 @@
 # AI Use Log
 
-Complete this log only for material AI assistance that influenced assessed code, tests, test data, models, or report analysis. Minor autocomplete, formatting, and grammar corrections do not require separate entries.
-
-| Date | Tool | Purpose and prompt summary | Files or sections affected | How the output was checked | Decision |
-|---|---|---|---|---|---|
-|  |  |  |  |  | Accepted / Modified / Rejected |
+| Date | Tool        | Purpose and prompt summary | Files or sections affected | How the output was checked | Decision |
+|---|-------------|---|---|---|----------|
+| 2026-11-28 | deepseek    | Explain TDD concepts and suggest Mockito test skeletons | `BookingManagerTest.java` | Tests were executed and verified via command line (`mvn clean test`). | Modified |
+| 2026-11-28 | antigravity | Help in structuring the project report and documentation | `REPORT_TEMPLATE.md`, `SUBMISSION_MANIFEST.txt` | Content was reviewed and adjusted to match project requirements. | modified |
 
 ## Student responsibility
 

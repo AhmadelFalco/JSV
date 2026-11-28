@@ -23,6 +23,11 @@ Run all tests:
 ```bash
 mvn clean test
 ```
+you can also use maven wraper
+``` bash
+./mvnw test
+```
+
 
 Generate the optional JaCoCo report:
 
