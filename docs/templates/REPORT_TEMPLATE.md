@@ -37,17 +37,84 @@ The `BookingManager` uses **Constructor Dependency Injection**. It receives `IPa
 
 Mocks do not verify real integration. A mock will always respond with the programmed behavior regardless of the real system's state. Therefore, unit tests with mocks might pass, but the actual application could still fail due to API changes, network issues, or database constraints.
 
-## 5. Milestone 2: Input Space Model
+## Section 5 — Milestone 2: Input Space Model (ISP)
 
-(N/A for Milestone 1 - To be completed in Milestone 2)
+To systematically test `DiscountCalculator.calculateDiscount(CustomerType, int, boolean)`, the input domain is partitioned into disjoint and complete blocks across all three parameters using Interface-Based and Functionality-Based Input Space Partitioning (ISP).
 
-## 6. Constraints and Infeasible Combinations
+### Characteristics and Partition Blocks
 
-(N/A for Milestone 1 - To be completed in Milestone 2)
+1. **Characteristic C1: `customerType` (`CustomerType`)**
+    - **Block C1-B1 (Valid):** `NEW` (+0% bonus)
+    - **Block C1-B2 (Valid):** `REGULAR` (+3% bonus)
+    - **Block C1-B3 (Valid):** `PREMIUM` (+5% bonus)
+    - **Block C1-B4 (Invalid):** `null` (triggers `IllegalArgumentException`)
+    - *Completeness & Disjointness:* Covers every possible enum constant defined in `CustomerType` plus the `null` reference; no two blocks overlap.
 
-## 7. Pair-Wise Test Set
+2. **Characteristic C2: `totalOrdersInLastYear` (`int`)**
+    - **Block C2-B1 (Invalid):** `< 0` — negative order count, boundary value `-1` (triggers `IllegalArgumentException`)
+    - **Block C2-B2 (Valid — Non-Loyal):** `0..9` — fewer than 10 orders (+0% loyalty bonus), boundary values `0` (lower boundary) and `9` (upper boundary)
+    - **Block C2-B3 (Valid — Loyal):** `>= 10` — 10 or more orders (+5% loyalty bonus), boundary value `10` (threshold boundary)
+    - *Completeness & Disjointness:* Partitions the entire integer range $(-\infty, -1] \cup [0, 9] \cup [10, +\infty)$ into mutually exclusive intervals with explicit off-point and on-point boundary values (`-1`, `0`, `9`, `10`).
 
-(N/A for Milestone 1 - To be completed in Milestone 2)
+3. **Characteristic C3: `subscribedToNewsletter` (`boolean`)**
+    - **Block C3-B1 (Valid):** `true` (+2% newsletter bonus)
+    - **Block C3-B2 (Valid):** `false` (+0% newsletter bonus)
+    - *Completeness & Disjointness:* Exhaustively partitions the boolean domain `{true, false}` into two disjoint blocks.
+
+| Characteristic | Block ID | Partition Definition | Validity | Boundary / Representative Values | Expected Effect |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `customerType` | C1-B1 | `CustomerType.NEW` | Valid | `NEW` | `+0%` |
+| `customerType` | C1-B2 | `CustomerType.REGULAR` | Valid | `REGULAR` | `+3%` |
+| `customerType` | C1-B3 | `CustomerType.PREMIUM` | Valid | `PREMIUM` | `+5%` |
+| `customerType` | C1-B4 | `null` | Invalid | `null` | Throws `IllegalArgumentException` |
+| `totalOrdersInLastYear` | C2-B1 | `< 0` | Invalid | `-1` (boundary), `-5` | Throws `IllegalArgumentException` |
+| `totalOrdersInLastYear` | C2-B2 | `0..9` (Non-loyal) | Valid | `0` (min), `5` (mid), `9` (max) | `+0%` |
+| `totalOrdersInLastYear` | C2-B3 | `>= 10` (Loyal) | Valid | `10` (threshold), `15` | `+5%` |
+| `subscribedToNewsletter` | C3-B1 | `true` | Valid | `true` | `+2%` |
+| `subscribedToNewsletter` | C3-B2 | `false` | Valid | `false` | `+0%` |
+
+---
+
+## Section 6 — Constraints and Infeasible Combinations
+
+### 1. Domain Constraint: `(customerType == NEW, totalOrdersInLastYear >= 10)`
+- **Infeasibility Rationale:** By business definition, a `NEW` customer represents a newly onboarded user who has not yet reached loyal order volume (`>= 10` orders in the last year). Allowing `CustomerType.NEW` with `totalOrdersInLastYear >= 10` contradicts the customer lifecycle rules.
+- **System Enforcement:** `DiscountCalculator.calculateDiscount` explicitly guards against this infeasible state and throws an `IllegalArgumentException` whenever `customerType == CustomerType.NEW && totalOrdersInLastYear >= 10`.
+- **Impact on Combinatorial Design:** Because `(NEW, >= 10)` cannot produce a valid discount percentage, both combinations `(NEW, >= 10, true)` and `(NEW, >= 10, false)` are excluded from the valid pair-wise table and verified as dedicated negative/exception test cases.
+
+### 2. Handling of Invalid Input Blocks (`customerType == null`, `totalOrdersInLastYear < 0`)
+- Invalid blocks (`C1-B4: null` and `C2-B1: < 0`) are excluded from the valid pair-wise test table to prevent error-masking (where an early validation exception prevents testing downstream discount rules) and to avoid unnecessary Cartesian explosion.
+- Each invalid partition and infeasible constraint is isolated and tested separately using single-fault exception test cases expecting `IllegalArgumentException`:
+    - `calculateDiscount(null, 0, false)` $\rightarrow$ `IllegalArgumentException`
+    - `calculateDiscount(REGULAR, -1, true)` $\rightarrow$ `IllegalArgumentException` (boundary `-1`)
+    - `calculateDiscount(NEW, 10, false)` $\rightarrow$ `IllegalArgumentException` (infeasible combination boundary `10`)
+
+---
+
+## Section 7 — Pair-Wise Test Set
+
+### Feasible Valid Pair-Wise Test Table
+
+Restricting the model to valid blocks (`C1 ∈ {NEW, REGULAR, PREMIUM}`, `C2 ∈ {0..9, >=10}`, `C3 ∈ {true, false}`) produces $3 \times 2 \times 2 = 12$ total combinations. Removing the 2 infeasible combinations `(NEW, >=10, true)` and `(NEW, >=10, false)` leaves **10 feasible combinations** and **15 feasible pairs**:
+- `(C1, C2)` valid pairs (5): `(NEW, 0..9)`, `(REGULAR, 0..9)`, `(REGULAR, >=10)`, `(PREMIUM, 0..9)`, `(PREMIUM, >=10)`
+- `(C1, C3)` valid pairs (6): `(NEW, true)`, `(NEW, false)`, `(REGULAR, true)`, `(REGULAR, false)`, `(PREMIUM, true)`, `(PREMIUM, false)`
+- `(C2, C3)` valid pairs (4): `(0..9, true)`, `(0..9, false)`, `(>=10, true)`, `(>=10, false)`
+
+The following **6 test cases** achieve **100% Pair-Wise (2-way) Coverage** across all 15 feasible pairs while incorporating boundary values (`0`, `9`, `10`):
+
+| Test ID | `customerType` (C1) | `totalOrdersInLastYear` (C2) | `subscribedToNewsletter` (C3) | Calculation Breakdown | Expected Discount (`int`) | Newly Covered Feasible Pairs |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **PW-1** | `NEW` | `0` (`0..9`) | `true` | `5 (base) + 0 (NEW) + 0 (non-loyal) + 2 (news)` | `7` | `(NEW, 0..9)`, `(NEW, true)`, `(0..9, true)` |
+| **PW-2** | `NEW` | `9` (`0..9`) | `false` | `5 (base) + 0 (NEW) + 0 (non-loyal) + 0 (no news)` | `5` | `(NEW, false)`, `(0..9, false)` |
+| **PW-3** | `REGULAR` | `10` (`>=10`) | `true` | `5 (base) + 3 (REGULAR) + 5 (loyal) + 2 (news)` | `15` | `(REGULAR, >=10)`, `(REGULAR, true)`, `(>=10, true)` |
+| **PW-4** | `REGULAR` | `0` (`0..9`) | `false` | `5 (base) + 3 (REGULAR) + 0 (non-loyal) + 0 (no news)` | `8` | `(REGULAR, 0..9)`, `(REGULAR, false)` |
+| **PW-5** | `PREMIUM` | `10` (`>=10`) | `false` | `5 (base) + 5 (PREMIUM) + 5 (loyal) + 0 (no news)` | `15` | `(PREMIUM, >=10)`, `(PREMIUM, false)`, `(>=10, false)` |
+| **PW-6** | `PREMIUM` | `9` (`0..9`) | `true` | `5 (base) + 5 (PREMIUM) + 0 (non-loyal) + 2 (news)` | `12` | `(PREMIUM, 0..9)`, `(PREMIUM, true)` |
+
+### Justification of Pair Coverage and Redundancy Removal
+- **100% Pair-Wise Coverage in 6 Rows:** Every feasible pair across `(C1, C2)`, `(C1, C3)`, and `(C2, C3)` (15 valid pairs in total) appears at least once in `PW-1` through `PW-6`.
+- **Redundant Rows Removed:** Out of the 10 feasible combinations, 4 combinations—`(REGULAR, 0..9, true)`, `(REGULAR, >=10, false)`, `(PREMIUM, 0..9, false)`, and `(PREMIUM, >=10, true)`—were omitted from the base pair-wise set because every pair they contain is already covered by `PW-1` through `PW-6`, reducing the valid combinatorial test suite by 40% (from 10 to 6 tests) without losing 2-way interaction coverage. *(Note: `(PREMIUM, >=10, true)` is additionally recommended as a supplementary boundary test specifically for the `Math.min(17, 15)` cap rule).*
+
 
 ## 8. Limitation of Pair-Wise Testing
 
