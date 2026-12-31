@@ -19,13 +19,13 @@ class BookingManagerTest {
         BookingRequest request = new BookingRequest("C1", "E1", 2, 2500);
 
         when(eventRepository.isSoldOut("E1")).thenReturn(false);
-        when(paymentGateway.processPayment(5000)).thenReturn("TXN-12345");
+        when(paymentGateway.processPayment(4750)).thenReturn("TXN-12345");
 
         BookingManager manager = new BookingManager(paymentGateway, notificationService, eventRepository);
         BookingResult result = manager.processBooking(request);
 
         verify(eventRepository, times(1)).isSoldOut("E1");
-        verify(paymentGateway, times(1)).processPayment(5000);
+        verify(paymentGateway, times(1)).processPayment(4750);
         verify(eventRepository, times(1)).saveBooking(any());
         verify(notificationService, times(1)).sendConfirmation(any());
         assertTrue(result.isSuccess());
@@ -110,17 +110,42 @@ void shouldRejectBookingWhenEventIsSoldOut() {
         BookingRequest request = new BookingRequest("C1", "E1", 2, 2500);
 
         when(eventRepository.isSoldOut("E1")).thenReturn(false);
-        when(paymentGateway.processPayment(5000)).thenThrow(new RuntimeException("Payment Failed"));
+        when(paymentGateway.processPayment(4750)).thenThrow(new RuntimeException("Payment Failed"));
 
 
         BookingManager manager = new BookingManager(paymentGateway, notificationService, eventRepository);
 
-        assertThrows(RuntimeException.class, () -> manager.processBooking(request));
+        assertThrows(PaymentFailedException.class, () -> manager.processBooking(request));
 
         verify(eventRepository, times(1)).isSoldOut("E1");
-        verify(paymentGateway, times(1)).processPayment(5000);
+        verify(paymentGateway, times(1)).processPayment(4750);
         verify(eventRepository, never()).saveBooking(any());
         verify(notificationService, never()).sendConfirmation(any());
+    }
+
+    // Milestone 2: Focused test verifying discounted finalAmountInCents (with integer division)
+    @Test
+    void shouldPassDiscountedFinalAmountToPaymentGateway() {
+        IPaymentGateway paymentGateway = mock(IPaymentGateway.class);
+        INotificationService notificationService = mock(INotificationService.class);
+        IEventRepository eventRepository = mock(IEventRepository.class);
+
+        // NEW (0%) + base (5%) + newsletter (2%) = 7% discount
+        // subtotal = 1 * 505 = 505; discount = (505 * 7) / 100 = 35 (integer division); final = 470
+        BookingRequest request = new BookingRequest("C1", "E1", 1, 505, CustomerType.NEW, 0, true);
+
+        when(eventRepository.isSoldOut("E1")).thenReturn(false);
+        when(paymentGateway.processPayment(470)).thenReturn("TXN-M2-001");
+
+        BookingManager manager = new BookingManager(paymentGateway, notificationService, eventRepository);
+        BookingResult result = manager.processBooking(request);
+
+        verify(eventRepository, times(1)).isSoldOut("E1");
+        verify(paymentGateway, times(1)).processPayment(470);
+        verify(eventRepository, times(1)).saveBooking(request);
+        verify(notificationService, times(1)).sendConfirmation(request);
+        assertTrue(result.isSuccess());
+        assertEquals("TXN-M2-001", result.getTransactionId());
     }
 
 }
