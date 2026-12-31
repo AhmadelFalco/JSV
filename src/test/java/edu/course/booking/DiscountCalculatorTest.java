@@ -1,26 +1,33 @@
 package edu.course.booking;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class DiscountCalculatorTest {
 
     @ParameterizedTest
     @CsvSource({
-            "NEW, 0, false, 5",
+            // PW-1
             "NEW, 0, true, 7",
 
-            "REGULAR, 0, false, 8",
-            "REGULAR, 0, true, 10",
-            "REGULAR, 10, false, 13",
+            // PW-2
+            "NEW, 9, false, 5",
+
+            // PW-3
             "REGULAR, 10, true, 15",
 
-            "PREMIUM, 0, false, 10",
-            "PREMIUM, 0, true, 12",
+            // PW-4
+            "REGULAR, 0, false, 8",
+
+            // PW-5
             "PREMIUM, 10, false, 15",
-            "PREMIUM, 10, true, 15"
+
+            // PW-6
+            "PREMIUM, 9, true, 12"
     })
     void shouldCalculateDiscountCorrectly(
             CustomerType customerType,
@@ -37,5 +44,45 @@ class DiscountCalculatorTest {
         );
 
         assertEquals(expectedDiscount, actualDiscount);
+    }
+
+    @Test
+    void shouldApplyMaximumDiscountCap() {
+        DiscountCalculator calculator = new DiscountCalculator();
+
+        int actualDiscount = calculator.calculateDiscount(
+                CustomerType.PREMIUM,
+                10,
+                true
+        );
+
+        assertEquals(15, actualDiscount);
+    }
+
+    @Test
+    void shouldThrowExceptionWhenCustomerTypeIsNull() {
+        DiscountCalculator calculator = new DiscountCalculator();
+
+        assertThrows(IllegalArgumentException.class, () ->
+                calculator.calculateDiscount(null, 0, false)
+        );
+    }
+
+    @Test
+    void shouldThrowExceptionWhenOrderCountIsNegative() {
+        DiscountCalculator calculator = new DiscountCalculator();
+
+        assertThrows(IllegalArgumentException.class, () ->
+                calculator.calculateDiscount(CustomerType.REGULAR, -1, true)
+        );
+    }
+
+    @Test
+    void shouldThrowExceptionForNewCustomerWithTenOrders() {
+        DiscountCalculator calculator = new DiscountCalculator();
+
+        assertThrows(IllegalArgumentException.class, () ->
+                calculator.calculateDiscount(CustomerType.NEW, 10, false)
+        );
     }
 }
