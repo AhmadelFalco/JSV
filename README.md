@@ -40,7 +40,11 @@ The HTML report will be available at `target/site/jacoco/index.html`.
 ## Where to work
 
 - Production code: `src/main/java/edu/course/booking/`
+  - Milestone 1: `BookingManager`, `BookingRequest`, `BookingResult`, `PaymentFailedException`, `IEventRepository`, `IPaymentGateway`, `INotificationService`
+  - Milestone 2: `CustomerType`, `DiscountCalculator`, extended `BookingRequest`, and discount integration in `BookingManager` (using integer division before `IPaymentGateway.processPayment(...)`)
 - Test code: `src/test/java/edu/course/booking/`
+  - `BookingManagerTest` (Milestone 1 unit/mocking tests + Milestone 2 discounted payment test)
+  - `DiscountCalculatorTest` (Milestone 2 ISP/pair-wise parameterized & focused tests)
 - Report and submission templates: `docs/templates/`
 - Student guides: `docs/guides/`
 

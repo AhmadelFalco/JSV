@@ -3,7 +3,7 @@
 ## Cover Information
 
 - Course: Software Testing (2010031410)
-- Milestone: 1
+- Milestone: 2 (Cumulative)
 - Group number: N/A
 - Student names and IDs: Majdaldeen Alqarouti 2433120 | Ahmad Abdullah 2433053 | Ahmad Hiasat 2438424
 - Repository URL: https://github.com/AhmadelFalco/JSV
@@ -11,7 +11,17 @@
 
 ## 1. System and Test Scope
 
-The system implements a Ticket Booking workflow (`BookingManager`). It processes requests, validates them, checks availability, processes payments, saves bookings, and sends confirmations. As required, no GUI, database, or real external integrations were implemented; dependencies are mocked using Mockito.
+The system implements a Ticket Booking workflow (`BookingManager`) extended in Milestone 2 with a `DiscountCalculator` and `CustomerType` enum. It processes requests, validates them, checks event availability, calculates the customer discount (0–15%) using integer division, charges the discounted final amount via `IPaymentGateway`, saves bookings, and sends confirmations. As required, no GUI, database, or real external integrations were implemented; external dependencies are mocked using Mockito.
+
+### How `DiscountCalculator` Extends the Booking Workflow (Milestone 2)
+
+In Milestone 2, `BookingRequest` was extended with three customer attributes (`customerType`, `totalOrdersInLastYear`, and `subscribedToNewsletter`) while retaining a backward-compatible constructor defaulting to `(CustomerType.NEW, 0, false)`. `BookingManager` now receives a `DiscountCalculator` (with a default constructor overload for Milestone 1 compatibility) and computes the final charge right before invoking `IPaymentGateway.processPayment(...)`:
+
+- `subtotalInCents = ticketQuantity * pricePerTicketInCents`
+- `discountInCents = (subtotalInCents * discountPercentage) / 100` (integer division discards fractional cents, e.g., `505 * 7 / 100 = 35`)
+- `finalAmountInCents = subtotalInCents - discountInCents`
+
+The rest of the Milestone 1 workflow (validation, sold-out check, payment failure handling, saving, and confirmation) remains unchanged.
 
 ## 2. Milestone 1: Design and Testability
 
