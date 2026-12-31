@@ -1,22 +1,22 @@
 SOFTWARE TESTING PROJECT SUBMISSION MANIFEST
 
 Course: Software Testing (2010031410)
-Milestone: 1
+Milestone: 2
 Group number: N/A
 
 TEAM MEMBERS
 1. Name / Student ID / GitHub username: Majdaldeen Asim Alqarouti / 2433120 / MajdaldeenSWE
 2. Name / Student ID / GitHub username: Ahmad Emad Abdallah / 2433053 / AhmadelFalco
-3. Name / Student ID / GitHub username: Ahmad Muhannad Hiasat / 2438424
+3. Name / Student ID / GitHub username: Ahmad Muhannad Hiasat / 2438424 / hyasat67
 
 REPOSITORY
 Repository URL: https://github.com/AhmadelFalco/JSV
-Final commit hash: c28a094af4babdc79b28b63a5a27f883fecff7c2
+Final commit hash: 7258965
 Java version: 23
 Maven version: 3.9.9
-Build and test command: mvn clean test
+Build and test command: ./mvnw clean test
 Test execution result: PASS
-Number of tests executed: 6
+Number of tests executed: 27
 
 AI USE DECLARATION
 Select one:
@@ -28,5 +28,5 @@ We confirm that all AI-assisted output was reviewed and verified, all submitted 
 CONTRIBUTION DECLARATION
 We confirm that the contribution matrix and repository history accurately represent the work of the team.
 
-Names and signatures or typed confirmations: Majdaldeen Alqarouti, Ahmad Abdallah, Ahmad hiasat
-Date: 28/11/2026
+Names and signatures or typed confirmations: Majdaldeen Alqarouti, Ahmad Abdallah, Ahmad Hiasat
+Date: 31/12/2026

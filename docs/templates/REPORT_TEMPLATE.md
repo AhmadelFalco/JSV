@@ -132,122 +132,17 @@ Although Pair-wise Testing ensures that every possible pair of input parameter v
 
 ## 9. Team Contribution Matrix
 
-# Team Contribution Matrix
-
 | Student name and ID            | Main responsibilities | Key files or report sections | Representative commit hashes | Contribution confirmed by team |
 |--------------------------------|---|---|---|---|
-| Majdaldeen Alqarouti / 2433120 | Implemented M1-US1 & M1-US4. Documentation & Fixing issues. | `BookingManagerTest.java`, `BookingManager.java`, `PaymentFailedException.java` | 0648259, bbf3eaf | Yes |
-| Ahmad Abdallah / 2433053       | Implemented M1-US2. Documentation & Fixing issues. | `BookingManagerTest.java`, `BookingManager.java` | b9908b6, 0e6699c | Yes |
-| Ahmad Hiasat / 2438424         | Implemented M1-US3. Documentation & Fixing issues. | `BookingManagerTest.java`, `BookingManager.java` | 2554e7a, 3e8c41f | Yes |
-
+| Majdaldeen Alqarouti / 2433120 | M1: Implemented M1-US1 & M1-US4, docs. M2: Implemented `DiscountCalculator` and wrote ISP, constraints, and pair-wise sections (Sections 5–7). | `BookingManager.java`, `PaymentFailedException.java`, `DiscountCalculator.java`, `REPORT_TEMPLATE.md` (Sections 5–7) | 0648259, bbf3eaf, 0449ead, dab6452, c7e79fa | Yes |
+| Ahmad Abdallah / 2433053       | M1: Implemented M1-US2, docs. M2: Shared contract, integrated `DiscountCalculator` with `BookingRequest`/`BookingManager`, updated tests, README, workflow docs & packaging. | `BookingRequest.java`, `BookingManager.java`, `BookingManagerTest.java`, `CustomerType.java`, `README.md`, `SUBMISSION_MANIFEST.txt` | b9908b6, 0e6699c, 88fab8c, 237dc4f, b0cb3f6 | Yes |
+| Ahmad Hiasat / 2438424         | M1: Implemented M1-US3. M2: Implemented `DiscountCalculatorTest` (pair-wise parameterized + focused exception/cap tests) and wrote Section 8 (Pair-wise limitations). | `BookingManagerTest.java`, `BookingManager.java`, `DiscountCalculatorTest.java`, `REPORT_TEMPLATE.md` (Section 8) | 2554e7a, 3e8c41f, 2c510fe, e6d5f7b | Yes |
 
 ## Appendix A: AI Use Log
-
-# AI Use Log
 
 | Date | Tool        | Purpose and prompt summary | Files or sections affected | How the output was checked | Decision |
 |---|-------------|---|---|---|----------|
 | 2026-11-28 | deepseek    | Explain TDD concepts and suggest Mockito test skeletons | `BookingManagerTest.java` | Tests were executed and verified via command line (`mvn clean test`). | Modified |
-| 2026-11-28 | antigravity | Help in structuring the project report and documentation | `REPORT_TEMPLATE.md`, `SUBMISSION_MANIFEST.txt` | Content was reviewed and adjusted to match project requirements. | modified |
-
-[//]: # (# Software Testing Semester Project Report)
-
-[//]: # ()
-[//]: # (## Cover Information)
-
-[//]: # ()
-[//]: # (- Course:)
-
-[//]: # (- Milestone:)
-
-[//]: # (- Group number:)
-
-[//]: # (- Student names and IDs:)
-
-[//]: # (- Repository URL:)
-
-[//]: # (- Final commit hash:)
-
-[//]: # ()
-[//]: # (## 1. System and Test Scope)
-
-[//]: # ()
-[//]: # (Briefly describe the implemented scope and what is intentionally excluded.)
-
-[//]: # ()
-[//]: # (## 2. Milestone 1: Design and Testability)
-
-[//]: # ()
-[//]: # (Briefly describe the design and explain how constructor dependency injection supports testing.)
-
-[//]: # ()
-[//]: # (## 3. Milestone 1: TDD Evidence)
-
-[//]: # ()
-[//]: # (For at least two behaviors, record the relevant commit hashes and briefly explain the Red, Green, and Refactor stages.)
-
-[//]: # ()
-[//]: # (### Behavior 1)
-
-[//]: # ()
-[//]: # (- Red commit:)
-
-[//]: # (- Green commit:)
-
-[//]: # (- Refactor commit, if applicable:)
-
-[//]: # (- Short explanation:)
-
-[//]: # ()
-[//]: # (### Behavior 2)
-
-[//]: # ()
-[//]: # (- Red commit:)
-
-[//]: # (- Green commit:)
-
-[//]: # (- Refactor commit, if applicable:)
-
-[//]: # (- Short explanation:)
-
-[//]: # ()
-[//]: # (## 4. Limitation of Mocking)
-
-[//]: # ()
-[//]: # (Provide one concise, technically accurate limitation or risk.)
-
-[//]: # ()
-[//]: # (## 5. Milestone 2: Input Space Model)
-
-[//]: # ()
-[//]: # (Identify the characteristics, blocks, and boundaries. Show that the blocks are disjoint and complete.)
-
-[//]: # ()
-[//]: # (## 6. Constraints and Infeasible Combinations)
-
-[//]: # ()
-[//]: # (Document the required constraints and explain how invalid inputs are handled.)
-
-[//]: # ()
-[//]: # (## 7. Pair-Wise Test Set)
-
-[//]: # ()
-[//]: # (Present the final feasible rows and briefly justify pair coverage and removed redundancy.)
-
-[//]: # ()
-[//]: # (## 8. Limitation of Pair-Wise Testing)
-
-[//]: # ()
-[//]: # (Provide one concise, technically accurate limitation.)
-
-[//]: # ()
-[//]: # (## 9. Team Contribution Matrix)
-
-[//]: # ()
-[//]: # (Insert or copy the completed contribution matrix.)
-
-[//]: # ()
-[//]: # (## Appendix A: AI Use Log)
-
-[//]: # ()
-[//]: # (Include this appendix only when material AI use is declared. Use the provided AI log template.)
+| 2026-11-28 | antigravity | Help in structuring the project report and documentation | `REPORT_TEMPLATE.md`, `SUBMISSION_MANIFEST.txt` | Content was reviewed and adjusted to match project requirements. | Modified |
+| 2026-12-30 | deepseek    | Clarify ISP/pair-wise table reduction and JUnit 5 parameterized test structure for `DiscountCalculator` | `DiscountCalculator.java`, `DiscountCalculatorTest.java`, `REPORT_TEMPLATE.md` (Sections 5–8) | Reviewed all 15 feasible pairs manually and ran `./mvnw clean test` (all 27 tests pass). | Modified |
+| 2026-12-31 | antigravity | Assist with `BookingRequest`/`BookingManager` discount integration, integer-division test, and final M2 packaging | `BookingRequest.java`, `BookingManager.java`, `BookingManagerTest.java`, `README.md`, `REPORT_TEMPLATE.md`, `SUBMISSION_MANIFEST.txt` | Reviewed code line by line, verified integer division and expected amounts, and ran `./mvnw clean test`. | Modified |
