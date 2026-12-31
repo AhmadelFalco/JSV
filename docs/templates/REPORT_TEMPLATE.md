@@ -118,7 +118,7 @@ The following **6 test cases** achieve **100% Pair-Wise (2-way) Coverage** acros
 
 ## 8. Limitation of Pair-Wise Testing
 
-(N/A for Milestone 1 - To be completed in Milestone 2)
+Although Pair-wise Testing ensures that every possible pair of input parameter values is covered, it does not guarantee that all defects will be detected. Some defects may only occur due to interactions between three or more parameters (higher-order interactions). Therefore, Pair-wise Testing may miss certain defects that require specific combinations of three or more input values to trigger.
 
 ## 9. Team Contribution Matrix
 
